@@ -9,7 +9,7 @@ Written for PrusaSlicer 2.8 and 2.9. Older versions work too, but a few settings
 3. PrusaSlicer adds these presets and selects the ones in bold:
     - Printer: **Dremel 3D20 Marlin**
     - Print: 0.12mm DETAIL, **0.20mm QUALITY**, 0.28mm DRAFT
-    - Filament: **PLA**, PETG (PETG needs an all-metal hotend)
+    - Filament: **PLA**, PETG, TPU 95A. See [Other filaments](#other-filaments) before using PETG or TPU
 4. If you haven't saved a mesh yet (see [First setup](../firmware/first-setup.md#4-build-and-save-a-mesh)), open **Printer Settings > Custom G-code** and delete the `M420 S1` line.
 5. Slice a small test part and check that it sits in the middle of the bed preview.
 
@@ -98,6 +98,49 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Speed > Acceleration control | Bridges, first layer, travel | 0, 0, 0 | 500, 300, 1000 | |
 | Output options | Label objects | OctoPrint comments | OctoPrint comments | Don't use Firmware-specific. This build has no `M486` |
 | Advanced > Arc fitting | Arc fitting | Disabled | Disabled | The firmware accepts arcs (G2, G3), but this is untested on the 3D20. Turn it on only if you want to experiment |
+
+## Other filaments
+
+The bundle includes presets for PETG and TPU 95A. Both print on the unheated bed, but each needs more care than PLA.
+
+### PETG
+
+| Setting | Value | Why |
+|---|---|---|
+| Hotend | All-metal only | PETG prints at 240 to 245 °C. A stock PTFE-lined hotend should stay at or below 230 °C |
+| Nozzle temperature | 245 first layer, 240 after | |
+| Part fan | Off for 3 layers, then 30 to 50% | Too much cooling weakens PETG layers |
+| Max volumetric speed | 6 mm³/s | |
+
+- **Print on blue painter's tape.** PETG can bond so hard to the black build tape that removing a part tears the tape or chips the acrylic plate.
+- **Keep the lid and door closed** to hold warm air around the part.
+- **Start with parts under about 100 mm long.** Long flat parts are the ones that lift.
+- **If the nozzle drags or collects blobs,** set **Z offset** to +0.05 mm. PETG doesn't like being pressed as hard as PLA.
+- **Dry the filament** if it pops or strings badly. A few hours at about 65 °C in a filament dryer.
+
+### TPU 95A
+
+TPU is flexible. The softer it is, the more likely it is to bend sideways and jam in the extruder instead of being pushed into the hotend. The preset is for **95A** TPU, the most common hardness. TPU rated 85A or softer will probably jam.
+
+| Setting | Value | Why |
+|---|---|---|
+| Nozzle temperature | 230 first layer, 225 after | |
+| Max volumetric speed | 1.5 mm³/s | Slows printing to about 15 to 18 mm/s at 0.2 mm layers. Slow feeding keeps the filament from buckling |
+| Retraction | Off, with no Z lift or wipe | Pulling TPU back makes it coil up inside the extruder |
+| Part fan | Off for 1 layer, full by layer 3 | |
+
+**Before the first print:**
+
+1. Heat the nozzle to 230 °C and load the TPU.
+2. Extrude 50 mm from the printer menu and watch the nozzle.
+3. A steady strand means it feeds well. If the extruder clicks and nothing comes out, the filament has buckled inside. Stop, unload it, and clear any tangled TPU from around the drive gear.
+
+**Tips:**
+
+- TPU sticks well to a cold bed and to painter's tape, so you can set the brim width to 0.
+- Expect some stringing, since there is no retraction. A quick pass with a heat gun or lighter cleans it up.
+- TPU absorbs moisture quickly. Wet TPU bubbles and strings much more. Dry it before printing.
+- Unload TPU when you are done. Left in a warm extruder, it can soften and deform.
 
 ## Check your setup
 

@@ -2,6 +2,11 @@
 
 Notable changes to this guide. Newest first.
 
+## 2026-11-28 (TPU)
+
+- Added a TPU 95A filament preset to the PrusaSlicer bundle: slow feeding (1.5 mm³/s), no retraction, and a feed test before the first print.
+- Added an [Other filaments](slicers/prusaslicer.md#other-filaments) section with PETG and TPU guidance.
+
 ## 2026-11-28 (review)
 
 A full review of the PrusaSlicer setup against the firmware source, with every preset test-sliced.

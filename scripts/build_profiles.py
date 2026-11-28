@@ -103,6 +103,18 @@ PRUSA_FILAMENTS = {
         "fan_below_layer_time": "20", "slowdown_below_layer_time": "15",
         "filament_notes": "Needs an all-metal hotend (stock PTFE-lined hotends stay at or below 230 C). Print on blue painter's tape. PETG can bond too hard to the black build tape.",
     },
+    "TPU 95A": {
+        "filament_type": "FLEX", "filament_soluble": "0", "filament_density": "1.21", "filament_cost": "30",
+        "temperature": "225", "first_layer_temperature": "230",
+        # About 15 to 18 mm/s at 0.2 mm layers. Slow feeding keeps soft filament from buckling
+        "filament_max_volumetric_speed": "1.5",
+        # No retraction, no lift, no wipe: pulling TPU back makes it coil up inside the extruder
+        "filament_retract_length": "0", "filament_retract_lift": "0", "filament_wipe": "0",
+        "fan_always_on": "1", "min_fan_speed": "50", "max_fan_speed": "100",
+        "disable_fan_first_layers": "1", "full_fan_speed_layer": "3",
+        "fan_below_layer_time": "30", "slowdown_below_layer_time": "15", "min_print_speed": "8",
+        "filament_notes": "For 95A TPU only. Softer TPU will likely jam. Sticks well to a cold bed or painter's tape, so the brim can be set to 0. Before printing, extrude 50 mm from the printer menu to check it feeds without buckling.",
+    },
 }
 
 PRUSA_PRINTER = {
