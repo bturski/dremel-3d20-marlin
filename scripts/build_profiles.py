@@ -29,46 +29,83 @@ NAME = "Dremel 3D20 Marlin"
 
 # ---------------------------------------------------------------- PrusaSlicer
 
-PRUSA_PRINT = {
+COMPAT = "printer_notes=~/.*DREMEL3D20MARLIN.*/"
+
+# Shared by every print preset. The variants below override a few keys each.
+PRUSA_PRINT_BASE = {
     "layer_height": "0.2", "first_layer_height": "0.25", "perimeters": "2",
     "top_solid_layers": "5", "bottom_solid_layers": "4",
     "fill_density": "15%", "fill_pattern": "gyroid",
     "top_fill_pattern": "monotonic", "bottom_fill_pattern": "monotonic",
     "seam_position": "aligned",
-    "skirts": "2", "skirt_distance": "3", "skirt_height": "1", "brim_width": "0",
-    "elefant_foot_compensation": "0.1", "support_material": "0",
+    # First layer: the 3D20 has no heated bed, so adhesion gets extra help
+    "first_layer_extrusion_width": "0.5",   # wider lines, more contact with the bed
+    "first_layer_speed": "15", "first_layer_acceleration": "300",
+    "elefant_foot_compensation": "0.1",
+    # Brim on by default: stops corners lifting on a cold bed. A small gap makes it peel off easily
+    "brim_type": "outer_only", "brim_width": "4", "brim_separation": "0.1",
+    "skirts": "1", "skirt_distance": "3", "skirt_height": "1", "draft_shield": "disabled",
+    "support_material": "0",
     "perimeter_speed": "40", "small_perimeter_speed": "20", "external_perimeter_speed": "30",
     "infill_speed": "60", "solid_infill_speed": "45", "top_solid_infill_speed": "30",
     "support_material_speed": "40", "support_material_interface_speed": "100%",
     "bridge_speed": "30", "gap_fill_speed": "25", "ironing_speed": "15",
-    "travel_speed": "120", "travel_speed_z": "0", "first_layer_speed": "20",
+    "travel_speed": "120", "travel_speed_z": "0",
     "default_acceleration": "800", "external_perimeter_acceleration": "500",
     "perimeter_acceleration": "800", "infill_acceleration": "1000",
     "solid_infill_acceleration": "800", "top_solid_infill_acceleration": "600",
-    "bridge_acceleration": "500", "first_layer_acceleration": "300", "travel_acceleration": "1000",
+    "bridge_acceleration": "500", "travel_acceleration": "1000",
     "gcode_label_objects": "octoprint", "arc_fitting": "emit_center", "gcode_comments": "0",
     "output_filename_format": "{input_filename_base}_{layer_height}mm_{printing_filament_types}_{print_time}.gcode",
-    "compatible_printers": "",
-    "compatible_printers_condition": "printer_notes=~/.*DREMEL3D20MARLIN.*/",
+    "compatible_printers": "", "compatible_printers_condition": COMPAT,
 }
 
-PRUSA_FILAMENT = {
-    "filament_type": "PLA", "filament_diameter": "1.75", "filament_density": "1.24",
-    "filament_cost": "20", "extrusion_multiplier": "1",
-    "temperature": "210", "first_layer_temperature": "215",
+PRUSA_PRINTS = {
+    "0.12mm DETAIL": {
+        "layer_height": "0.12", "first_layer_height": "0.2",
+        "top_solid_layers": "8", "bottom_solid_layers": "6",
+        "perimeters": "3", "external_perimeter_speed": "25", "perimeter_speed": "35",
+    },
+    "0.20mm QUALITY": {},
+    "0.28mm DRAFT": {
+        "layer_height": "0.28", "first_layer_height": "0.28",
+        "top_solid_layers": "4", "bottom_solid_layers": "3",
+    },
+}
+
+FILAMENT_BASE = {
+    "filament_diameter": "1.75", "extrusion_multiplier": "1",
     "bed_temperature": "0", "first_layer_bed_temperature": "0",
-    "filament_max_volumetric_speed": "7",
-    "cooling": "1", "fan_always_on": "1", "min_fan_speed": "100", "max_fan_speed": "100",
-    "bridge_fan_speed": "100", "disable_fan_first_layers": "1", "full_fan_speed_layer": "0",
-    "fan_below_layer_time": "60", "slowdown_below_layer_time": "10", "min_print_speed": "10",
-    "filament_notes": "Starting point for PLA on the unheated stock bed. Keep the nozzle at or below 230 C.",
-    "compatible_printers": "",
-    "compatible_printers_condition": "printer_notes=~/.*DREMEL3D20MARLIN.*/",
+    "cooling": "1", "bridge_fan_speed": "100", "min_print_speed": "10",
+    "compatible_printers": "", "compatible_printers_condition": COMPAT,
+}
+
+PRUSA_FILAMENTS = {
+    "PLA": {
+        "filament_type": "PLA", "filament_density": "1.24", "filament_cost": "20",
+        "temperature": "210", "first_layer_temperature": "220",
+        "filament_max_volumetric_speed": "7",
+        # Fan off for 3 layers, then ramps up to full by layer 5. Cooling the first
+        # layers too fast on a cold bed is what makes them shrink and pull away.
+        "fan_always_on": "1", "min_fan_speed": "100", "max_fan_speed": "100",
+        "disable_fan_first_layers": "3", "full_fan_speed_layer": "5",
+        "fan_below_layer_time": "60", "slowdown_below_layer_time": "10",
+        "filament_notes": "PLA on the unheated stock bed. Works with the stock or an all-metal hotend.",
+    },
+    "PETG": {
+        "filament_type": "PETG", "filament_density": "1.27", "filament_cost": "22",
+        "temperature": "240", "first_layer_temperature": "245",
+        "filament_max_volumetric_speed": "6",
+        "fan_always_on": "1", "min_fan_speed": "30", "max_fan_speed": "50",
+        "disable_fan_first_layers": "3", "full_fan_speed_layer": "5",
+        "fan_below_layer_time": "20", "slowdown_below_layer_time": "15",
+        "filament_notes": "Needs an all-metal hotend (stock PTFE-lined hotends stay at or below 230 C). Use glue stick on the cold bed.",
+    },
 }
 
 PRUSA_PRINTER = {
     "printer_technology": "FFF", "printer_model": "", "printer_vendor": "",
-    "printer_notes": "DREMEL3D20MARLIN\\nDremel 3D20 running moonglow FlashForge_Marlin 2.0.9.x. Origin is the bed center.",
+    "printer_notes": "DREMEL3D20MARLIN\\nDremel 3D20 running moonglow FlashForge_Marlin 2.0.9.x. Origin is the bed center.\\nRetraction suits both the stock and an all-metal hotend. Firmware max nozzle target is 265 C.",
     "bed_shape": "-115x-75,115x-75,115x75,-115x75", "max_print_height": "140", "z_offset": "0",
     "gcode_flavor": "marlin2", "binary_gcode": "0", "remaining_times": "0",
     "use_relative_e_distances": "1", "autoemit_temperature_commands": "0",
@@ -85,7 +122,7 @@ PRUSA_PRINTER = {
     "machine_max_jerk_z": "0.3,0.3", "machine_max_jerk_e": "5,5",
     "machine_min_extruding_rate": "0,0", "machine_min_travel_rate": "0,0",
     "nozzle_diameter": "0.4", "min_layer_height": "0.08", "max_layer_height": "0.3",
-    "retract_length": "1", "retract_speed": "25", "deretract_speed": "20",
+    "retract_length": "0.8", "retract_speed": "25", "deretract_speed": "20",
     "retract_restart_extra": "0", "retract_before_travel": "1.5", "retract_layer_change": "1",
     "wipe": "1", "retract_before_wipe": "70%",
     "retract_lift": "0.2", "retract_lift_above": "0", "retract_lift_below": "0",
@@ -161,11 +198,10 @@ def build():
         "# Generated by scripts/build_profiles.py. Edit that script, not this file.",
         "",
     ]
-    for section, name, values in [
-        ("print", f"{NAME} 0.20mm QUALITY", PRUSA_PRINT),
-        ("filament", f"{NAME} PLA", PRUSA_FILAMENT),
-        ("printer", NAME, printer),
-    ]:
+    sections = [("print", f"{NAME} {n}", {**PRUSA_PRINT_BASE, **o}) for n, o in PRUSA_PRINTS.items()]
+    sections += [("filament", f"{NAME} {n}", {**FILAMENT_BASE, **o}) for n, o in PRUSA_FILAMENTS.items()]
+    sections.append(("printer", NAME, printer))
+    for section, name, values in sections:
         lines.append(f"[{section}:{name}]")
         lines += [f"{k} = {v}" for k, v in values.items()]
         lines.append("")
@@ -221,14 +257,27 @@ def build():
     return files
 
 
+def same(path, data):
+    """Zip files are compared by contents, since compressors differ between systems."""
+    if not path.exists():
+        return False
+    old = path.read_bytes()
+    if path.suffix != ".zip":
+        return old == data
+    def members(b):
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            return {n: z.read(n) for n in z.namelist()}
+    return members(old) == members(data)
+
+
 def main():
     check = "--check" in sys.argv
     stale = []
     for path, data in build().items():
         if check:
-            if not path.exists() or path.read_bytes() != data:
+            if not same(path, data):
                 stale.append(path.relative_to(ROOT))
-        else:
+        elif not same(path, data):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
             print(f"wrote {path.relative_to(ROOT)}")

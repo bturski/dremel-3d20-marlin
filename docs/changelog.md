@@ -2,6 +2,14 @@
 
 Notable changes to this guide. Newest first.
 
+## 2026-11-28
+
+- PrusaSlicer bundle reworked and checked against PrusaSlicer 2.9.7:
+    - Three print presets: 0.12mm DETAIL, 0.20mm QUALITY, 0.28mm DRAFT.
+    - Two filament presets: PLA and PETG (PETG needs an all-metal hotend).
+    - Better first layer adhesion on the cold bed: 4 mm brim by default, first layer at 15 mm/s and 220 °C, wider first layer lines, and the fan off for 3 layers then ramping up.
+    - Retraction shortened to 0.8 mm, which suits both the stock and an all-metal hotend.
+
 ## 2026-10-08
 
 - Added [OctoPrint on a Raspberry Pi](addons/octoprint.md): flashing OctoPi, printer profile values, connecting PrusaSlicer and Cura, useful plugins, webcam, and troubleshooting.

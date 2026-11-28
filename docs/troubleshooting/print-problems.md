@@ -39,13 +39,14 @@ If you want to change motor current on purpose, see the project's [stepper curre
 The 3D20 has no heated bed, so the first layer needs more care than on most printers.
 
 1. **Level and save a mesh.** See [First setup](../firmware/first-setup.md#4-build-and-save-a-mesh). Make sure `M420 S1` is in your start G-code.
-2. **Slow down.** First layer speed 20 mm/s.
-3. **Warm up.** First layer nozzle temperature 215 °C.
-4. **Keep the fan off for layer 1.**
+2. **Slow down.** First layer speed 15 mm/s.
+3. **Warm up.** First layer nozzle temperature 220 °C for PLA.
+4. **Keep the fan off for the first 3 layers**, then let it ramp up. If the first layers shrink and pull away at the corners, the part is cooling too fast. This is the setting to check first.
 5. **Clean the bed.** Wipe it with isopropyl alcohol. Fingerprints are the most common cause.
 6. **Add grip.** A thin layer of glue stick or blue painter's tape helps a lot on a cold bed.
-7. **Use a brim** for small parts and long parts.
-8. **Check the gap.** If the first lines look round and separate, the nozzle is too high. Redo the mesh with a little more drag on the paper, then save with `M500`. This build doesn't include babystepping, so you can't adjust the height during a print.
+7. **Use a brim.** The PrusaSlicer bundle adds a 4 mm brim by default. Make it wider (8 mm) for long, flat parts.
+8. **Block drafts.** A cold bed loses heat fast. Keep the printer away from fans, open windows, and air vents. A cardboard box over it, or the printer's lid and door if you have them, helps a lot.
+9. **Check the gap.** If the first lines look round and separate, the nozzle is too high. Redo the mesh with a little more drag on the paper, then save with `M500`. This build doesn't include babystepping, so you can't adjust the height during a print.
 
 ## Stringing, blobs, or clogs
 

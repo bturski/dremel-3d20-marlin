@@ -6,10 +6,10 @@ Written for PrusaSlicer 2.8 and 2.9. Older versions work too, but a few settings
 
 1. Download [Dremel3D20_Marlin_PrusaSlicer.ini](../downloads/prusaslicer/Dremel3D20_Marlin_PrusaSlicer.ini). Right click and choose **Save link as** if your browser opens it as text.
 2. In PrusaSlicer, go to **File > Import > Import Config Bundle** and pick the file.
-3. PrusaSlicer adds three presets and selects them:
+3. PrusaSlicer adds these presets and selects the ones in bold:
     - Printer: **Dremel 3D20 Marlin**
-    - Print: **Dremel 3D20 Marlin 0.20mm QUALITY**
-    - Filament: **Dremel 3D20 Marlin PLA**
+    - Print: 0.12mm DETAIL, **0.20mm QUALITY**, 0.28mm DRAFT
+    - Filament: **PLA**, PETG (PETG needs an all-metal hotend)
 4. If you haven't saved a mesh yet (see [First setup](../firmware/first-setup.md#4-build-and-save-a-mesh)), open **Printer Settings > Custom G-code** and delete the `M420 S1` line.
 5. Slice a small test part and check that it sits in the middle of the bed preview.
 
@@ -45,7 +45,7 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Machine limits | Jerk X, Y, Z, E | Prusa values | 10, 10, 0.3, 5 | Estimate only. The firmware uses junction deviation |
 | Extruder 1 > Size | Nozzle diameter | 0.4 | 0.4 | Stock nozzle |
 | Extruder 1 > Layer height limits | Min, Max | 0.07, 0 | 0.08, 0.30 | Keeps variable layer height sensible |
-| Extruder 1 > Retraction | Length | 2 mm | 1 mm | **Required.** Long retractions jam a direct drive |
+| Extruder 1 > Retraction | Length | 2 mm | 0.8 mm | **Required.** Long retractions jam a direct drive, and all-metal hotends are even more sensitive |
 | Extruder 1 > Retraction | Retraction speed | 40 mm/s | 25 mm/s | **Required.** The firmware caps E at 27 |
 | Extruder 1 > Retraction | Deretraction speed | 0 | 20 mm/s | Fewer blobs at seams |
 | Extruder 1 > Retraction | Wipe while retracting | Off | On | Cleaner seams |
@@ -60,13 +60,14 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Where | Setting | Default | Set to | Why |
 |---|---|---|---|---|
 | Filament | Diameter | 1.75 | 1.75 | |
-| Filament > Temperature | Nozzle first layer, other layers | 200, 200 | 215, 210 | Better first layer on a cold bed |
+| Filament > Temperature | Nozzle first layer, other layers | 200, 200 | 220, 210 | A hotter first layer bonds better to a cold bed |
 | Filament > Temperature | Bed first layer, other layers | 0, 0 | 0, 0 | **Required.** No heated bed |
 | Advanced | Max volumetric speed | 0 | 7 mm³/s | Protects the small hotend |
 | Filament | Extrusion multiplier | 1 | Calibrate later | Usually ends up 0.95 to 1.0 |
 | Cooling | Keep fan always on | Off | On | |
 | Cooling | Min fan speed | 35% | 100% | The fan is weak |
-| Cooling | Disable fan for the first | 3 layers | 1 layer | |
+| Cooling | Disable fan for the first | 3 layers | 3 layers | Cooling the first layers too fast makes them shrink and pull away |
+| Cooling | Full fan speed at layer | 0 | 5 | Ramps the fan up gently after it turns on |
 | Cooling | Slow down if layer print time is below | 5 s | 10 s | Small parts cool between layers |
 
 ### Print Settings (0.20 mm)
@@ -78,8 +79,9 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Layers and perimeters | Solid layers top, bottom | 3, 3 | 5, 4 | Solid tops at 0.2 mm |
 | Infill | Fill density | 20% | 15% | Plenty for most parts |
 | Infill | Fill pattern | Stars | Gyroid | No nozzle strikes on curled infill |
-| Skirt and brim | Skirt loops, distance | 1, 6 mm | 2, 3 mm | Primes the nozzle and shows leveling problems |
-| Skirt and brim | Brim width | 0 | 5 mm when needed | Use for small or long parts |
+| Skirt and brim | Skirt loops, distance | 1, 6 mm | 1, 3 mm | Primes the nozzle and shows leveling problems |
+| Skirt and brim | Brim type, width, separation | No brim | Outer brim only, 4 mm, 0.1 mm | Stops corners lifting on a cold bed. The small gap lets it peel off cleanly. Set width to 0 for parts that don't need it |
+| Advanced > Extrusion width | First layer | 0 | 0.5 mm | Wider first lines press more plastic onto the bed |
 | Advanced | Elephant foot compensation | 0 | 0.1 mm | |
 | Speed | Perimeters | 60 | 40 | |
 | Speed | Small perimeters | 15 | 20 | |
@@ -88,7 +90,7 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Speed | Solid infill, top solid infill | 20, 15 | 45, 30 | |
 | Speed | Support, bridges, gap fill | 60, 60, 20 | 40, 30, 25 | |
 | Speed | Travel | 130 | 120 | |
-| Speed | First layer speed | 30 | 20 | Adhesion |
+| Speed | First layer speed | 30 | 15 | Adhesion |
 | Speed > Acceleration control | **Default (set this first)** | 0 | 800 | The other acceleration fields stay greyed out while this is 0 |
 | Speed > Acceleration control | External perimeters, perimeters | 0, 0 | 500, 800 | |
 | Speed > Acceleration control | Infill, solid infill, top solid infill | 0, 0, 0 | 1000, 800, 600 | |
