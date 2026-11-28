@@ -2,6 +2,18 @@
 
 Notable changes to this guide. Newest first.
 
+## 2026-11-28 (review)
+
+A full review of the PrusaSlicer setup against the firmware source, with every preset test-sliced.
+
+- Start G-code no longer retracts after the purge lines. PrusaSlicer retracts again before its first move, so every print started about 0.8 mm of filament short.
+- End G-code retracts 1 mm, down from 2 mm. Long retractions before cooling can jam an all-metal hotend.
+- Bed outline now leaves out the left 9 mm of the plate, which the nozzle can't fully reach and where the purge lines sit.
+- Brim gap set to 0, so the brim is fused to the part and holds corners down.
+- Arc fitting off by default. It is untested on this printer.
+- Jerk for time estimates lowered to 5, to match the firmware's junction deviation.
+- Adhesion advice corrected: print on build tape or painter's tape, not on bare acrylic, and use the slicer's Z offset for fine first layer adjustment.
+
 ## 2026-11-28
 
 - PrusaSlicer bundle reworked and checked against PrusaSlicer 2.9.7:

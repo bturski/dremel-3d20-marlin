@@ -10,9 +10,9 @@ Common problems after switching to Marlin, and how to fix them.
 
 **Fix:**
 
-- PrusaSlicer: **Printer Settings > General > Bed shape**, set **Origin** to X 115, Y 75.
+- PrusaSlicer: **Printer Settings > General > Bed shape**, set **Size** to X 221, Y 150 and **Origin** to X 106, Y 75.
 - Cura: **Machine Settings**, turn on **Origin at center**.
-- Keep parts about 4 mm in from the left edge. Marlin stops X at -111, and the bed edge is at -115.
+- Keep parts off the left 9 mm of the plate. Marlin stops X at -111, the plate edge is at -115, and the purge lines sit at X -108. The profiles in this guide block that strip.
 
 ## Printing starts before the nozzle is hot
 
@@ -43,10 +43,10 @@ The 3D20 has no heated bed, so the first layer needs more care than on most prin
 3. **Warm up.** First layer nozzle temperature 220 °C for PLA.
 4. **Keep the fan off for the first 3 layers**, then let it ramp up. If the first layers shrink and pull away at the corners, the part is cooling too fast. This is the setting to check first.
 5. **Clean the bed.** Wipe it with isopropyl alcohol. Fingerprints are the most common cause.
-6. **Add grip.** A thin layer of glue stick or blue painter's tape helps a lot on a cold bed.
+6. **Use the right surface.** Print on Dremel's black build tape or on blue painter's tape, not on the bare acrylic plate. Replace tape that is worn, torn, or glazed smooth. Dremel's manual says not to put glue or sprays on the acrylic plate itself. If you want extra grip, put a thin layer of glue stick on top of the tape. Level the bed with the tape already on.
 7. **Use a brim.** The PrusaSlicer bundle adds a 4 mm brim by default. Make it wider (8 mm) for long, flat parts.
 8. **Block drafts.** A cold bed loses heat fast. Keep the printer away from fans, open windows, and air vents. A cardboard box over it, or the printer's lid and door if you have them, helps a lot.
-9. **Check the gap.** If the first lines look round and separate, the nozzle is too high. Redo the mesh with a little more drag on the paper, then save with `M500`. This build doesn't include babystepping, so you can't adjust the height during a print.
+9. **Check the gap.** If the first lines look round and separate, or you can pull them off as single strands, the nozzle is too high. Redo the mesh with a little more drag on the paper, then save with `M500`. For fine adjustment, use **Printer Settings > General > Z offset** in PrusaSlicer. This build has no babystepping. Try -0.05 mm, which moves the nozzle 0.05 mm closer, and go to -0.10 if needed. The lines should look slightly flattened and fused together.
 
 ## Stringing, blobs, or clogs
 

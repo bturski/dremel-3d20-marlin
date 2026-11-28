@@ -25,7 +25,7 @@ Marlin puts the origin (X0 Y0) in the **center** of the bed. This is the single 
 | Y | -76.23 | 76.23 | Maximum (back) |
 | Z | 0 | 140 | Minimum (bed up to nozzle) |
 
-The bed is 230 mm wide, so a centered slicer bed runs from X -115 to 115. Marlin stops X at -111, so keep parts about 4 mm in from the left edge of the slicer bed. The extra travel on the right side is for parking at home, not printing.
+The bed is 230 mm wide, so a centered slicer bed runs from X -115 to 115. Marlin stops X at -111, so the left 4 mm of the plate is out of reach. The slicer profiles in this guide leave out the left 9 mm, which also keeps parts off the purge lines. The extra travel on the right side is for parking at home, not printing.
 
 ## Main board
 

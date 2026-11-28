@@ -40,6 +40,7 @@ Cura takes nozzle temperature from the material, not the printer. Generic PLA us
 | Printer | Z (Height) | 140 mm |
 | Printer | Build plate shape | Rectangular |
 | Printer | Origin at center | **On** |
+| Printer | Parts on the left edge | Keep parts off the left 9 mm of the plate. The nozzle can't go left of X -111, and the purge lines sit at X -108. The importable definition blocks this strip |
 | Printer | Heated bed | **Off** |
 | Printer | G-code flavor | Marlin |
 | Printer | Start G-code | [See G-code page](gcode.md#cura) |

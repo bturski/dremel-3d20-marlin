@@ -27,8 +27,8 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 
 | Where | Setting | Default | Set to | Why |
 |---|---|---|---|---|
-| General > Size and coordinates | Bed shape: Size | 200 x 200 | X 230, Y 150 | **Required.** The build plate |
-| General > Size and coordinates | Bed shape: Origin | 0, 0 | X 115, Y 75 | **Required.** Marlin's origin is the bed center |
+| General > Size and coordinates | Bed shape: Size | 200 x 200 | X 221, Y 150 | **Required.** The plate is 230 mm wide, but the left 9 mm is left out. The nozzle can't go left of X -111, and the purge lines sit at X -108 |
+| General > Size and coordinates | Bed shape: Origin | 0, 0 | X 106, Y 75 | **Required.** Keeps X0 Y0 at the center of the real plate, where Marlin has it |
 | General > Size and coordinates | Max print height | 200 | 140 | **Required.** Marlin's Z limit |
 | General > Firmware | G-code flavor | RepRap/Sprinter | Marlin 2 | **Required.** Correct acceleration commands |
 | General > Firmware | Supports binary G-code | Off | Off | **Required.** Marlin can't read `.bgcode` |
@@ -42,7 +42,8 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Machine limits | Max feedrates X, Y, Z, E | Prusa values | 300, 300, 20, 27 | Match the firmware |
 | Machine limits | Max accelerations X, Y, Z, E | Prusa values | 1000, 1000, 150, 4000 | Match the firmware |
 | Machine limits | Max acceleration when extruding, retracting, travel | Prusa values | 1000 each | Match the firmware |
-| Machine limits | Jerk X, Y, Z, E | Prusa values | 10, 10, 0.3, 5 | Estimate only. The firmware uses junction deviation |
+| Machine limits | Jerk X, Y, Z, E | Prusa values | 5, 5, 0.3, 5 | Estimate only. The firmware uses junction deviation 0.013 mm, which corners like a jerk of about 5 |
+| General > Size and coordinates | Z offset | 0 | 0 | Leave at 0 to start. This is your first layer fine adjustment, since the firmware has no babystepping. See [first layer won't stick](../troubleshooting/print-problems.md#first-layer-wont-stick) |
 | Extruder 1 > Size | Nozzle diameter | 0.4 | 0.4 | Stock nozzle |
 | Extruder 1 > Layer height limits | Min, Max | 0.07, 0 | 0.08, 0.30 | Keeps variable layer height sensible |
 | Extruder 1 > Retraction | Length | 2 mm | 0.8 mm | **Required.** Long retractions jam a direct drive, and all-metal hotends are even more sensitive |
@@ -80,7 +81,7 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Infill | Fill density | 20% | 15% | Plenty for most parts |
 | Infill | Fill pattern | Stars | Gyroid | No nozzle strikes on curled infill |
 | Skirt and brim | Skirt loops, distance | 1, 6 mm | 1, 3 mm | Primes the nozzle and shows leveling problems |
-| Skirt and brim | Brim type, width, separation | No brim | Outer brim only, 4 mm, 0.1 mm | Stops corners lifting on a cold bed. The small gap lets it peel off cleanly. Set width to 0 for parts that don't need it |
+| Skirt and brim | Brim type, width, separation | No brim | Outer brim only, 4 mm, 0 mm | Stops corners lifting on a cold bed. With no gap, the brim is fused to the part and holds it down. Trim it off with a knife. Set width to 0 for parts that don't need it |
 | Advanced > Extrusion width | First layer | 0 | 0.5 mm | Wider first lines press more plastic onto the bed |
 | Advanced | Elephant foot compensation | 0 | 0.1 mm | |
 | Speed | Perimeters | 60 | 40 | |
@@ -96,7 +97,7 @@ Each table shows the PrusaSlicer default, what to change it to, and why. Rows ma
 | Speed > Acceleration control | Infill, solid infill, top solid infill | 0, 0, 0 | 1000, 800, 600 | |
 | Speed > Acceleration control | Bridges, first layer, travel | 0, 0, 0 | 500, 300, 1000 | |
 | Output options | Label objects | OctoPrint comments | OctoPrint comments | Don't use Firmware-specific. This build has no `M486` |
-| Advanced > Arc fitting | Arc fitting | Disabled | Enabled | The firmware supports arcs. Smaller files, smoother curves |
+| Advanced > Arc fitting | Arc fitting | Disabled | Disabled | The firmware accepts arcs (G2, G3), but this is untested on the 3D20. Turn it on only if you want to experiment |
 
 ## Check your setup
 

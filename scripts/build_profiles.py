@@ -42,8 +42,9 @@ PRUSA_PRINT_BASE = {
     "first_layer_extrusion_width": "0.5",   # wider lines, more contact with the bed
     "first_layer_speed": "15", "first_layer_acceleration": "300",
     "elefant_foot_compensation": "0.1",
-    # Brim on by default: stops corners lifting on a cold bed. A small gap makes it peel off easily
-    "brim_type": "outer_only", "brim_width": "4", "brim_separation": "0.1",
+    # Brim on by default: stops corners lifting on a cold bed. No gap, so it is fused to the
+    # part and actually holds the corners down. Trim it off with a knife afterwards.
+    "brim_type": "outer_only", "brim_width": "4", "brim_separation": "0",
     "skirts": "1", "skirt_distance": "3", "skirt_height": "1", "draft_shield": "disabled",
     "support_material": "0",
     "perimeter_speed": "40", "small_perimeter_speed": "20", "external_perimeter_speed": "30",
@@ -55,7 +56,8 @@ PRUSA_PRINT_BASE = {
     "perimeter_acceleration": "800", "infill_acceleration": "1000",
     "solid_infill_acceleration": "800", "top_solid_infill_acceleration": "600",
     "bridge_acceleration": "500", "travel_acceleration": "1000",
-    "gcode_label_objects": "octoprint", "arc_fitting": "emit_center", "gcode_comments": "0",
+    # Arc fitting is off by default. The firmware supports G2/G3, but it is untested on this printer.
+    "gcode_label_objects": "octoprint", "arc_fitting": "disabled", "gcode_comments": "0",
     "output_filename_format": "{input_filename_base}_{layer_height}mm_{printing_filament_types}_{print_time}.gcode",
     "compatible_printers": "", "compatible_printers_condition": COMPAT,
 }
@@ -99,14 +101,14 @@ PRUSA_FILAMENTS = {
         "fan_always_on": "1", "min_fan_speed": "30", "max_fan_speed": "50",
         "disable_fan_first_layers": "3", "full_fan_speed_layer": "5",
         "fan_below_layer_time": "20", "slowdown_below_layer_time": "15",
-        "filament_notes": "Needs an all-metal hotend (stock PTFE-lined hotends stay at or below 230 C). Use glue stick on the cold bed.",
+        "filament_notes": "Needs an all-metal hotend (stock PTFE-lined hotends stay at or below 230 C). Print on blue painter's tape. PETG can bond too hard to the black build tape.",
     },
 }
 
 PRUSA_PRINTER = {
     "printer_technology": "FFF", "printer_model": "", "printer_vendor": "",
-    "printer_notes": "DREMEL3D20MARLIN\\nDremel 3D20 running moonglow FlashForge_Marlin 2.0.9.x. Origin is the bed center.\\nRetraction suits both the stock and an all-metal hotend. Firmware max nozzle target is 265 C.",
-    "bed_shape": "-115x-75,115x-75,115x75,-115x75", "max_print_height": "140", "z_offset": "0",
+    "printer_notes": "DREMEL3D20MARLIN\\nDremel 3D20 running moonglow FlashForge_Marlin 2.0.9.x. Origin is the bed center.\\nThe bed outline leaves out the left 9 mm: the nozzle cannot go left of X -111, and the purge lines sit at X -108.\\nRetraction suits both the stock and an all-metal hotend. Firmware max nozzle target is 265 C.",
+    "bed_shape": "-106x-75,115x-75,115x75,-106x75", "max_print_height": "140", "z_offset": "0",
     "gcode_flavor": "marlin2", "binary_gcode": "0", "remaining_times": "0",
     "use_relative_e_distances": "1", "autoemit_temperature_commands": "0",
     "thumbnails": "", "silent_mode": "0",
@@ -118,7 +120,8 @@ PRUSA_PRINTER = {
     "machine_max_acceleration_extruding": "1000,1000",
     "machine_max_acceleration_retracting": "1000,1000",
     "machine_max_acceleration_travel": "1000,1000",
-    "machine_max_jerk_x": "10,10", "machine_max_jerk_y": "10,10",
+    # Estimate only. The firmware uses junction deviation 0.013 mm, which corners like a jerk of about 5
+    "machine_max_jerk_x": "5,5", "machine_max_jerk_y": "5,5",
     "machine_max_jerk_z": "0.3,0.3", "machine_max_jerk_e": "5,5",
     "machine_min_extruding_rate": "0,0", "machine_min_travel_rate": "0,0",
     "nozzle_diameter": "0.4", "min_layer_height": "0.08", "max_layer_height": "0.3",
@@ -148,13 +151,15 @@ CURA_OVERRIDES = {
     "machine_width": dv(230), "machine_depth": dv(150), "machine_height": dv(140),
     "machine_center_is_zero": dv(True), "machine_heated_bed": dv(False),
     "machine_shape": dv("rectangular"),
+    # Left 9 mm: out of the nozzle's reach (X min is -111) plus the purge lines at X -108
+    "machine_disallowed_areas": dv([[[-115, 75], [-106, 75], [-106, -75], [-115, -75]]]),
     "machine_gcode_flavor": dv("RepRap (Marlin/Sprinter)"),
     "machine_max_feedrate_x": dv(300), "machine_max_feedrate_y": dv(300),
     "machine_max_feedrate_z": dv(20), "machine_max_feedrate_e": dv(27),
     "machine_max_acceleration_x": dv(1000), "machine_max_acceleration_y": dv(1000),
     "machine_max_acceleration_z": dv(150), "machine_max_acceleration_e": dv(4000),
     "machine_acceleration": dv(800),
-    "machine_max_jerk_xy": dv(10), "machine_max_jerk_z": dv(0.3), "machine_max_jerk_e": dv(5),
+    "machine_max_jerk_xy": dv(5), "machine_max_jerk_z": dv(0.3), "machine_max_jerk_e": dv(5),
     "relative_extrusion": dv(False),
     "layer_height": dv(0.2), "layer_height_0": dv(0.25),
     "wall_line_count": vv(2), "top_thickness": vv(1.0), "bottom_thickness": vv(0.8),

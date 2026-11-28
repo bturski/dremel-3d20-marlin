@@ -6,7 +6,7 @@ These settings apply no matter which slicer you use. Get them right and any slic
 
 | Setting | Value | Why |
 |---|---|---|
-| Bed size | 230 x 150 mm | The 3D20 build plate |
+| Bed size | 230 x 150 mm | The 3D20 build plate. Keep parts off the left 9 mm: the nozzle can't go left of X -111, and the purge lines sit at X -108. The PrusaSlicer and Cura profiles block that strip for you |
 | Max height | 140 mm | Marlin's Z limit |
 | Origin | **Center of the bed** | Marlin puts X0 Y0 in the middle. With a corner origin, every part lands in the back right and runs into the limits |
 | Heated bed | **None** | The 3D20 has no heated bed. Bed temperature must be 0 so the slicer never waits for it |

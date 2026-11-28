@@ -54,7 +54,7 @@ The firmware limits edits from the screen or `M201` to twice the maximum acceler
 | Manual probe start height | 0.2 mm | |
 | Mesh edit step | 0.025 mm | |
 | Settings storage (EEPROM) | On | `M500` save, `M501` load, `M502` defaults, `M503` show |
-| Arc moves (G2, G3) | On | Turn on arc fitting in PrusaSlicer |
+| Arc moves (G2, G3) | On | Untested on the 3D20, so arc fitting is off in the PrusaSlicer profile |
 | Firmware retraction (G10, G11) | Off | Use slicer retraction |
 | Power loss recovery | Off | Only built for the FlashForge Inventor |
 | Filament change (M600) | On | |

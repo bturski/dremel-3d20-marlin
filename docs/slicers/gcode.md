@@ -10,7 +10,7 @@ Your slicer adds start G-code before every print and end G-code after it. Both n
 4. Turns on the saved bed mesh with `M420 S1`.
 5. Moves to the front left corner and waits for full temperature with `M109`.
 6. Draws two purge lines along the left edge to prime the nozzle.
-7. Retracts a little, lifts, and resets the extruder position.
+7. Lifts and resets the extruder position. It doesn't retract. The slicer retracts by itself before its first travel move, and a second retraction here would leave the start of every print short of plastic.
 
 There is no bed heating. The 3D20 has no heated bed, and asking Marlin to wait for one can stall the print.
 
@@ -91,7 +91,7 @@ If a line came from a Dremel or FlashForge profile, check it against the [Marlin
 
 ## Advanced: customizing
 
-- **Purge position.** The purge runs at X -108 and -107.4, close to Marlin's left limit of X -111. If you move it, stay inside X -111 to 158.5 and Y -76 to 76.
+- **Purge position.** The purge runs at X -108 and -107.4, close to Marlin's left limit of X -111. The PrusaSlicer bed outline starts at X -106, so parts can never be placed on top of the purge lines. If you move the purge, stay inside X -111 to 158.5 and Y -76 to 76.
 - **Purge length.** Two lines of 10 mm and 8 mm of filament. Shorten them if you see a blob at the end.
 - **Waiting at the corner.** The nozzle heats over the front left corner so any ooze lands near the purge line, not on the bed center.
 - **Relative extrusion.** PrusaSlicer stays in relative mode (`M83`). Cura switches back to absolute (`M82`). If you turn on relative extrusion in Cura, remove the `M82` line.

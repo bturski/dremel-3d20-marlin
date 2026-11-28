@@ -13,7 +13,6 @@ G1 Z0.3 F800
 G1 Y60 E10 F1200                             ; purge line 1
 G1 X-107.4 F1200
 G1 Y-60 E8 F1200                             ; purge line 2
-G1 E-0.8 F1500                               ; small retract
 G1 Z2 F800
 M82                                          ; back to absolute extrusion
 G92 E0
